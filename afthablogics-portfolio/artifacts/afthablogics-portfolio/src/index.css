@@ -867,19 +867,42 @@
   letter-spacing: .04em;
 }
 
-.project-arrow {
-  display: grid;
-  width: 35px;
-  height: 35px;
+.project-repo-link {
+  display: inline-flex;
+  min-height: 35px;
   flex: 0 0 auto;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 11px;
   border: 1px solid var(--line-bright);
-  border-radius: 50%;
   color: var(--lime);
-  transition: background .25s ease, color .25s ease, transform .25s ease;
+  font-family: var(--app-font-mono);
+  font-size: 9px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
 }
+.project-repo-link:hover { border-color: var(--lime); background: var(--lime); color: var(--ink); }
 
-.project-card:hover .project-arrow { background: var(--lime); color: var(--ink); transform: rotate(-45deg); }
+.hero .hero-name {
+  max-width: 780px;
+  margin-top: 22px;
+  margin-bottom: 12px;
+  font-size: clamp(54px, 8.1vw, 116px);
+  letter-spacing: -.075em;
+  line-height: .82;
+}
+.hero .hero-name em { font-size: 1em; }
+.hero-role {
+  margin: 20px 0 22px;
+  color: var(--cyan);
+  font-family: var(--app-font-mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.hero-role span { padding: 0 8px; color: var(--coral); }
 .mini-chart { position: absolute; right: -15px; bottom: 67px; left: 28px; height: 70px; opacity: .65; }
 
 .signal-strip {
@@ -1081,6 +1104,8 @@
   .hero-dashboard { position: relative; top: auto; right: auto; order: 0; align-self: flex-end; width: min(100%, 360px); height: 300px; margin: 0 0 42px; opacity: 1; }
   .hero-content { order: 1; max-width: none; }
   .hero h1 { margin-top: 21px; font-size: clamp(56px, 16vw, 92px); }
+  .hero .hero-name { font-size: clamp(48px, 14vw, 82px); }
+  .hero-role { font-size: 9px; letter-spacing: .12em; }
   .hero-intro { grid-template-columns: 1fr; gap: 30px; }
   .hero-meta { justify-content: flex-start; }
   .hero-foot { bottom: 35px; }
