@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useLocation, Router as WouterRouter, Route, Switch } from 'wouter';
-import salesDashboardImage from '@/assets/sales-dashboard.jpg';
 import customerOrdersDashboardImage from '@/assets/customer-orders-dashboard.jpg';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
