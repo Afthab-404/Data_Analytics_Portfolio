@@ -35,72 +35,60 @@ const CONTACTS = {
 
 const projects = [
   {
-    id: 'retail-pulse',
+    id: 'sales-prediction',
     index: '01',
-    type: 'Commercial intelligence',
-    title: 'Retail pulse, without the noise.',
-    description: 'A Power BI operating view that turns four disconnected sales sources into one weekly answer: where should the team act next?',
-    tags: ['Power BI', 'SQL', 'DAX'],
+    type: 'Machine learning · Forecasting',
+    title: 'Sales prediction from historical data.',
+    description: 'Built a sales forecasting workflow with Python and machine-learning models, exploring weekly and monthly demand patterns to support planning.',
+    tags: ['Python', 'Pandas', 'Scikit-learn'],
     featured: true,
     variant: 'line',
     image: undefined,
     imageAlt: undefined,
   },
   {
-    id: 'ops-forecast',
+    id: 'customer-analytics',
     index: '02',
-    type: 'Operations',
-    title: 'Forecasting the Monday rush.',
-    description: 'A Python model that gave an operations team a calmer way to plan staffing around demand.',
-    tags: ['Python', 'Pandas'],
+    type: 'Business intelligence',
+    title: 'Customer analytics, made clear.',
+    description: 'Created interactive Power BI reporting to explore customer behaviour, revenue trends, purchasing patterns and business KPIs.',
+    tags: ['Power BI', 'Excel', 'DAX'],
     featured: false,
     variant: 'bars',
-    image: undefined,
-    imageAlt: undefined,
-  },
-  {
-    id: 'margin-model',
-    index: '03',
-    type: 'Decision model',
-    title: 'The margin hiding in plain sight.',
-    description: 'An Excel scenario model for finding profitable customer and product combinations.',
-    tags: ['Excel', 'Power Query'],
-    featured: false,
-    variant: 'scatter',
-    image: undefined,
-    imageAlt: undefined,
-  },
-  {
-    id: 'sales-prediction',
-    index: '04',
-    type: 'Forecasting & performance',
-    title: 'Sales prediction, made actionable.',
-    description: 'An interactive Power BI dashboard that cleans, models, and visualizes business performance so teams can track KPIs and act on trends.',
-    tags: ['Power BI', 'Data modeling', 'DAX'],
-    featured: false,
-    variant: 'bars',
-    image: salesDashboardImage,
-    imageAlt: 'Power BI sales performance dashboard with category, segment, trend, and state analysis',
-  },
-  {
-    id: 'customer-orders',
-    index: '05',
-    type: 'Customer & profit analysis',
-    title: 'Every order, one clear picture.',
-    description: 'A Power BI dashboard analyzing 100 orders and ₹594.93K profit across customers, products, regions, and weekday sales trends.',
-    tags: ['Power BI', 'Power Query', 'DAX'],
-    featured: false,
-    variant: 'scatter',
     image: customerOrdersDashboardImage,
     imageAlt: 'Power BI customer orders dashboard with profit, order count, regional, and product analysis',
+  },
+  {
+    id: 'fraud-detection',
+    index: '03',
+    type: 'Classification · Risk analysis',
+    title: 'Finding patterns in suspicious transactions.',
+    description: 'Explored a transaction dataset and compared classification approaches including Logistic Regression, Random Forest and XGBoost.',
+    tags: ['Python', 'Pandas', 'Machine Learning'],
+    featured: false,
+    variant: 'scatter',
+    image: undefined,
+    imageAlt: undefined,
+  },
+  {
+    id: 'commonwealth-bank',
+    index: '04',
+    type: 'Virtual experience',
+    title: 'From raw records to useful insights.',
+    description: 'Completed Commonwealth Bank’s Forage tasks focused on data aggregation, analysis and data anonymisation.',
+    tags: ['Data Analysis', 'Data Cleaning', 'Privacy'],
+    featured: false,
+    variant: 'bars',
+    image: undefined,
+    imageAlt: undefined,
   },
 ];
 
 const toolkit: { name: string; detail: string; icon: LucideIcon }[] = [
-  { name: 'Python', detail: 'Pandas · NumPy · notebooks', icon: Braces },
-  { name: 'SQL', detail: 'Queries · models · clean joins', icon: Database },
-  { name: 'Power BI', detail: 'DAX · dashboards · narrative', icon: BarChart3 },
-  { name: 'Excel', detail: 'Models · pivots · what-ifs', icon: FileSpreadsheet },
+  { name: 'Python', detail: 'Pandas · NumPy · data analysis', icon: Braces },
+  { name: 'SQL', detail: 'Queries · joins · data extraction', icon: Database },
+  { name: 'Power BI', detail: 'Power Query · DAX · dashboards', icon: BarChart3 },
+  { name: 'Excel', detail: 'Formulas · pivots · KPI reporting', icon: FileSpreadsheet },
 ];
 
 const methods = [
@@ -191,7 +179,7 @@ function MobileHeader() {
     <header className="mobile-header">
       <a className="monogram" href="#top" data-testid="link-mobile-monogram" aria-label="Back to top">AL</a>
       <nav className="mobile-nav" aria-label="Mobile navigation">
-        <a href="#projects" data-testid="link-mobile-projects">Projects</a>
+        <a href="#about" data-testid="link-mobile-about">About</a>\n        <a href="#projects" data-testid="link-mobile-projects">Projects</a>
         <a href="#toolkit" data-testid="link-mobile-toolkit">Toolkit</a>
         <a href="#contact" data-testid="link-mobile-contact">Contact</a>
       </nav>
@@ -256,21 +244,21 @@ function Home() {
         <main className="main-canvas">
           <MobileHeader />
           <div className="topbar intro-animate">
-            <span className="topbar-location"><span>●</span> Based in Kerala, India</span>
-            <span className="topbar-mark">MOHEMMAD AFTHAB / +91 9686246987</span>
-            <span>Independent data analyst</span>
+            <span className="topbar-location"><span>●</span> Based in Mangaluru, Karnataka</span>
+            <span className="topbar-mark">MOHEMMAD AFTHAB</span>
+            <span>Data analyst · Python developer</span>
           </div>
 
           <section className="hero section-wrap" aria-labelledby="hero-title">
             <div className="hero-orbit hero-dashboard" aria-hidden="true">
               <div className="dashboard-topline">
                 <span><i /> Live dashboard</span>
-                <b>Q4 / 2024—25</b>
+                <b>ANALYSIS / WORKFLOW</b>
               </div>
               <div className="dashboard-main">
                 <div className="donut-wrap">
                   <div className="donut-chart">
-                    <div className="donut-center"><strong>72%</strong><span>signal</span></div>
+                    <div className="donut-center"><strong>DATA</strong><span>to insight</span></div>
                   </div>
                   <div className="donut-legend">
                     <span><i className="legend-lime" /> Revenue <b>48%</b></span>
@@ -317,7 +305,33 @@ function Home() {
             </div>
             <div className="hero-foot intro-animate delay-3">
               <span className="scroll-cue"><i aria-hidden="true" /> Scroll to inspect</span>
-              <span>↓ 10.18° N, 76.27° E</span>
+              <span>Analytics · Software · Problem solving</span>
+            </div>
+          </section>
+
+          <section className="section section-wrap about-section" id="about" aria-labelledby="about-title">
+            <div className="section-heading">
+              <div>
+                <p className="section-kicker">01 / About & experience</p>
+                <h2 id="about-title">A developer’s mindset.<br /><em>An analyst’s curiosity.</em></h2>
+              </div>
+              <span className="section-number">Profile / experience / education</span>
+            </div>
+            <div className="about-grid">
+              <div className="about-copy">
+                <p>I’m a Computer Science and Engineering graduate interested in turning data into practical business decisions. My work spans data cleaning, analysis, dashboard development and predictive modelling, alongside professional software development experience.</p>
+                <div className="about-education">
+                  <span className="about-label">Education</span>
+                  <h3>Bachelor of Engineering · Computer Science and Engineering</h3>
+                  <p>P. A. College of Engineering, Mangaluru</p>
+                </div>
+              </div>
+              <div className="experience-card">
+                <span className="about-label">2024 — 2026</span>
+                <h3>Software Developer</h3>
+                <p className="experience-company">Girmiti Software · Payment technology</p>
+                <p>Contributed to mobile application development for payment-industry products and services supporting SPoS, MPoS and digital payment terminals across B2B and B2C use cases. My development experience includes Python and Flutter.</p>
+              </div>
             </div>
           </section>
 
@@ -325,27 +339,21 @@ function Home() {
             <div ref={workHeading.ref} className={workHeading.className}>
               <div className="section-heading">
                 <div>
-                  <p className="section-kicker">01 / Projects</p>
+                  <p className="section-kicker">02 / Selected work</p>
                   <h2 id="projects-title">Selected projects<br />from the <em>numbers.</em></h2>
                 </div>
-                <span className="section-number">Five representative projects / replace anytime</span>
+                <span className="section-number">Analytics · Machine learning · Business intelligence</span>
               </div>
             </div>
             <div className="work-grid">
               {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
-            </div>
-            <div className="signal-strip reveal is-visible" data-testid="display-impact-strip">
-              <div className="signal"><strong>−31%</strong><span>reporting time</span></div>
-              <div className="signal"><strong>4 → 1</strong><span>source of truth</span></div>
-              <div className="signal"><strong>+18.4%</strong><span>forecast accuracy</span></div>
-              <div className="signal"><strong>1 clear</strong><span>next move</span></div>
             </div>
           </section>
 
           <section className="section section-wrap" id="toolkit" aria-labelledby="toolkit-title">
             <div className="toolkit-layout">
               <div ref={toolkitHeading.ref} className={`${toolkitHeading.className} toolkit-copy`}>
-                <p className="section-kicker">02 / The toolkit</p>
+                <p className="section-kicker">03 / The toolkit</p>
                 <h2 id="toolkit-title">Tools are only useful when they <em>disappear.</em></h2>
                 <p>The stack changes with the question. The standard stays the same: accurate, explainable, ready for the next conversation.</p>
               </div>
@@ -366,7 +374,7 @@ function Home() {
             <div ref={methodHeading.ref} className={methodHeading.className}>
               <div className="section-heading">
                 <div>
-                  <p className="section-kicker">03 / Working method</p>
+                  <p className="section-kicker">04 / Working method</p>
                   <h2 id="method-title">Less dashboard. <em>More signal.</em></h2>
                 </div>
                 <span className="section-number">How the work gets done</span>
@@ -386,7 +394,7 @@ function Home() {
           <section className="section section-wrap contact-section" id="contact" aria-labelledby="contact-title">
             <div ref={contactHeading.ref} className={contactHeading.className}>
               <div className="contact-panel">
-                <p className="section-kicker">04 / Start a conversation</p>
+                <p className="section-kicker">05 / Start a conversation</p>
                 <h2 id="contact-title">Have a question hiding in your <em>data?</em></h2>
                 <p>Tell me what you&apos;re looking at, what feels unclear, or where the spreadsheet starts to fight back. I&apos;ll bring a clean first read.</p>
                 <div className="contact-actions">
