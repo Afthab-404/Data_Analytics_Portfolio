@@ -797,18 +797,21 @@
   z-index: 1000;
   display: grid;
   place-items: center;
-  padding: 5vw;
-  background: rgba(3, 6, 9, .94);
+  padding: 32px;
+  background: rgba(3, 6, 9, .96);
+  overflow: auto;
   cursor: zoom-out;
 }
 
 .image-lightbox img {
   display: block;
-  max-width: min(1200px, 92vw);
-  max-height: 88vh;
   width: auto;
   height: auto;
+  max-width: calc(100vw - 64px);
+  max-height: calc(100dvh - 64px);
   object-fit: contain;
+  object-position: center;
+  margin: auto;
   border: 1px solid var(--line-bright);
   background: var(--ink-raised);
   cursor: default;
