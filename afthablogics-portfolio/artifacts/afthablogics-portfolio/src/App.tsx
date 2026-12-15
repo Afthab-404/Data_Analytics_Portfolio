@@ -16,6 +16,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { useLocation, Router as WouterRouter, Route, Switch } from 'wouter';
 import customerOrdersDashboardImage from '@/assets/customer-orders-dashboard.jpg';
+import salesDashboardImage from '@/assets/sales-dashboard.jpg';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -42,8 +43,9 @@ const projects = [
     tags: ['Python', 'Pandas', 'Scikit-learn'],
     featured: true,
     variant: 'line',
-    image: undefined,
-    imageAlt: undefined,
+    image: salesDashboardImage,
+    imageAlt: 'Sales analytics dashboard screenshot',
+    repo: 'https://github.com/Afthab-404/Sales_prediction_Dashboard_Analysis',
   },
   {
     id: 'customer-analytics',
@@ -56,6 +58,7 @@ const projects = [
     variant: 'bars',
     image: customerOrdersDashboardImage,
     imageAlt: 'Power BI customer orders dashboard with profit, order count, regional, and product analysis',
+    repo: 'https://github.com/Afthab-404/Customer_Orders_Dashboard',
   },
   {
     id: 'fraud-detection',
@@ -190,6 +193,7 @@ function MobileHeader() {
 
 function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   const reveal = useReveal();
+  const [imageOpen, setImageOpen] = useState(false);
   return (
     <article
       ref={reveal.ref}
@@ -201,9 +205,18 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
         <span className="project-type" data-testid={`text-project-type-${project.id}`}>{project.type}</span>
       </div>
       {project.image ? (
-        <div className="project-image">
-          <img src={project.image} alt={project.imageAlt} />
-        </div>
+        <>
+          <button className="project-image" type="button" onClick={() => setImageOpen(true)} aria-label={`Enlarge ${project.title} dashboard screenshot`}>
+            <img src={project.image} alt={project.imageAlt} loading="lazy" />
+            <span className="image-hint">View dashboard ↗</span>
+          </button>
+          {imageOpen && (
+            <div className="image-lightbox" role="dialog" aria-modal="true" aria-label={project.imageAlt} onClick={() => setImageOpen(false)}>
+              <button className="image-lightbox-close" type="button" aria-label="Close image" onClick={() => setImageOpen(false)}>×</button>
+              <img src={project.image} alt={project.imageAlt} onClick={(event) => event.stopPropagation()} />
+            </div>
+          )}
+        </>
       ) : <MiniChart variant={project.variant} />}
       <div className="project-body">
         <h3 data-testid={`text-project-title-${project.id}`}>{project.title}</h3>
@@ -213,7 +226,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
         <div className="tag-row" aria-label="Tools used">
           {project.tags.map((tag) => <span className="tag" key={tag} data-testid={`tag-${project.id}-${tag}`}>{tag}</span>)}
         </div>
-        <a className="project-arrow" href="#contact" data-testid={`link-project-${project.id}`} aria-label={`Ask about ${project.title}`}>
+        <a className="project-arrow" href={project.repo || "#contact"} target={project.repo ? "_blank" : undefined} rel={project.repo ? "noopener noreferrer" : undefined} data-testid={`link-project-${project.id}`} aria-label={`Open repository for ${project.title}`}>
           <ArrowUpRight size={16} strokeWidth={1.6} />
         </a>
       </div>
