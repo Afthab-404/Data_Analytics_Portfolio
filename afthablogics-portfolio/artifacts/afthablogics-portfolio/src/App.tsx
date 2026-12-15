@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   ArrowUpRight,
@@ -210,11 +211,12 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
             <img src={project.image} alt={project.imageAlt} loading="lazy" />
             <span className="image-hint">View dashboard ↗</span>
           </button>
-          {imageOpen && (
+          {imageOpen && createPortal(
             <div className="image-lightbox" role="dialog" aria-modal="true" aria-label={project.imageAlt} onClick={() => setImageOpen(false)}>
               <button className="image-lightbox-close" type="button" aria-label="Close image" onClick={() => setImageOpen(false)}>×</button>
               <img src={project.image} alt={project.imageAlt} onClick={(event) => event.stopPropagation()} />
-            </div>
+            </div>,
+            document.body,
           )}
         </>
       ) : <MiniChart variant={project.variant} />}
