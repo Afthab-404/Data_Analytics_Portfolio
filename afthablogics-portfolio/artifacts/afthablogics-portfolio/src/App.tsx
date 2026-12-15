@@ -228,8 +228,10 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
         <div className="tag-row" aria-label="Tools used">
           {project.tags.map((tag) => <span className="tag" key={tag} data-testid={`tag-${project.id}-${tag}`}>{tag}</span>)}
         </div>
-        <a className="project-arrow" href={project.repo || "#contact"} target={project.repo ? "_blank" : undefined} rel={project.repo ? "noopener noreferrer" : undefined} data-testid={`link-project-${project.id}`} aria-label={`Open repository for ${project.title}`}>
-          <ArrowUpRight size={16} strokeWidth={1.6} />
+        <a className="project-repo-link" href={project.repo || CONTACTS.github} target="_blank" rel="noopener noreferrer" data-testid={`link-project-${project.id}`} aria-label={project.repo ? `Open GitHub repository for ${project.title}` : `Browse Afthab's GitHub projects`}>
+          <Github size={14} strokeWidth={1.8} />
+          <span>{project.repo ? 'View GitHub repo' : 'More on GitHub'}</span>
+          <ArrowUpRight size={14} strokeWidth={1.6} />
         </a>
       </div>
     </article>
@@ -304,14 +306,15 @@ function Home() {
             </div>
             <div className="hero-content">
               <div className="eyebrow intro-animate">Data, with a point of view</div>
-              <h1 id="hero-title" className="intro-animate delay-1">
-                Messy data.<br />
-                <em>Clear direction.</em>
+              <h1 id="hero-title" className="hero-name intro-animate delay-1">
+                MOHEMMAD<br />
+                <em>AFTHAB</em>
               </h1>
+              <p className="hero-role intro-animate delay-2">DATA ANALYST <span>·</span> PYTHON DEVELOPER</p>
               <div className="hero-intro intro-animate delay-2">
                 <p>
-                  I&apos;m Afthab — an analyst who turns scattered business data into
-                  <strong> decisions people can actually use.</strong>
+                  I turn business data into clear reporting and actionable insights using
+                  <strong> SQL, Python, Power BI and Excel.</strong> Experienced in software development, data cleaning, analysis and dashboard building.
                 </p>
                 <div className="hero-meta" aria-label="Specialisms">
                   <div className="meta-chip"><b>04</b><span>Core tools</span></div>
