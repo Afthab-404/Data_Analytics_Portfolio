@@ -164,6 +164,7 @@ function SideRail() {
     <aside className="side-rail" aria-label="Page navigation">
       <a className="monogram" href="#top" data-testid="link-monogram" aria-label="Back to top">AL</a>
       <nav className="rail-nav">
+        <a className="rail-link" href="#about" data-testid="link-rail-about">About</a>
         <a className="rail-link" href="#projects" data-testid="link-rail-projects">Projects</a>
         <a className="rail-link" href="#toolkit" data-testid="link-rail-toolkit">Toolkit</a>
         <a className="rail-link" href="#contact" data-testid="link-rail-contact">Contact</a>
@@ -178,7 +179,8 @@ function MobileHeader() {
     <header className="mobile-header">
       <a className="monogram" href="#top" data-testid="link-mobile-monogram" aria-label="Back to top">AL</a>
       <nav className="mobile-nav" aria-label="Mobile navigation">
-        <a href="#about" data-testid="link-mobile-about">About</a>\n        <a href="#projects" data-testid="link-mobile-projects">Projects</a>
+        <a href="#about" data-testid="link-mobile-about">About</a>\n        <a href="#about" data-testid="link-mobile-about">About</a>
+        <a href="#projects" data-testid="link-mobile-projects">Projects</a>
         <a href="#toolkit" data-testid="link-mobile-toolkit">Toolkit</a>
         <a href="#contact" data-testid="link-mobile-contact">Contact</a>
       </nav>
